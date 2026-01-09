@@ -163,6 +163,7 @@ export default function IdeaEvolutionForm({
               }
               className="w-full"
             />
+          </div>
         </div>
 
         <div className="mt-4 grid grid-cols-2 gap-3">
