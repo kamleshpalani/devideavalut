@@ -3,11 +3,14 @@
 import React, { useState, useMemo } from "react";
 import { useIdeas } from "@/hooks/useIdeas";
 import { Idea, Filters } from "@/types";
+import { storageManager } from "@/lib/storage";
 import IdeaForm from "@/components/IdeaForm";
 import IdeaCard from "@/components/IdeaCard";
 import FilterBar from "@/components/FilterBar";
 import IdeaEvolutionForm from "@/components/IdeaEvolutionForm";
 import ActionMode from "@/components/ActionMode";
+
+type SortOption = "recent" | "ranking" | "score" | "title";
 
 export default function Home() {
   const { ideas, loading, addIdea, updateIdea, deleteIdea } = useIdeas();
@@ -17,14 +20,15 @@ export default function Home() {
     "overview" | "evolution" | "action"
   >("overview");
   const [filters, setFilters] = useState<Filters>({});
+  const [sortBy, setSortBy] = useState<SortOption>("ranking");
 
   // Filter and sort ideas
   const filteredIdeas = useMemo(() => {
     let result = [...ideas];
 
     // Apply filters
-    if (filters.category) {
-      result = result.filter((i) => i.category === filters.category);
+    if (filters.mainCategory) {
+      result = result.filter((i) => i.mainCategory === filters.mainCategory);
     }
     if (filters.priority) {
       result = result.filter((i) => i.priority === filters.priority);
@@ -45,14 +49,60 @@ export default function Home() {
       );
     }
 
-    // Sort by updated date (most recent first)
-    result.sort(
-      (a, b) =>
-        new Date(b.updatedAt).getTime() - new Date(a.updatedAt).getTime()
-    );
+    // Sort based on selected option
+    switch (sortBy) {
+      case "ranking":
+        result.sort((a, b) => {
+          const rankA = a.score
+            ? storageManager.calculateRankingScore(
+                a.score.painLevel,
+                a.score.solutionEffectiveness
+              )
+            : 0;
+          const rankB = b.score
+            ? storageManager.calculateRankingScore(
+                b.score.painLevel,
+                b.score.solutionEffectiveness
+              )
+            : 0;
+          return rankB - rankA; // Higher ranking first
+        });
+        break;
+      case "score":
+        result.sort((a, b) => {
+          const scoreA = a.score
+            ? storageManager.calculateIdeaScore(
+                a.score.painLevel,
+                a.score.solutionEffectiveness,
+                a.score.marketPotential,
+                a.score.easeToBuild
+              )
+            : 0;
+          const scoreB = b.score
+            ? storageManager.calculateIdeaScore(
+                b.score.painLevel,
+                b.score.solutionEffectiveness,
+                b.score.marketPotential,
+                b.score.easeToBuild
+              )
+            : 0;
+          return scoreB - scoreA; // Higher score first
+        });
+        break;
+      case "title":
+        result.sort((a, b) => a.title.localeCompare(b.title));
+        break;
+      case "recent":
+      default:
+        result.sort(
+          (a, b) =>
+            new Date(b.updatedAt).getTime() - new Date(a.updatedAt).getTime()
+        );
+        break;
+    }
 
     return result;
-  }, [ideas, filters]);
+  }, [ideas, filters, sortBy]);
 
   const handleAddIdea = (idea: Idea) => {
     addIdea(idea);
@@ -208,9 +258,19 @@ export default function Home() {
                   <div className="space-y-4">
                     <div className="grid grid-cols-2 gap-4">
                       <div>
-                        <span className="text-sm text-gray-600">Category:</span>
+                        <span className="text-sm text-gray-600">
+                          Main Category:
+                        </span>
                         <span className="ml-2 font-medium">
-                          {selectedIdea.category}
+                          {selectedIdea.mainCategory}
+                        </span>
+                      </div>
+                      <div>
+                        <span className="text-sm text-gray-600">
+                          Sub Category:
+                        </span>
+                        <span className="ml-2 font-medium">
+                          {selectedIdea.subCategory}
                         </span>
                       </div>
                       <div>
@@ -280,8 +340,31 @@ export default function Home() {
         )}
 
         {/* Filters */}
-        <div className="mb-6">
+        <div className="mb-6 space-y-4">
           <FilterBar filters={filters} onFilterChange={setFilters} />
+
+          {/* Sort Options */}
+          <div className="bg-white p-4 rounded-lg shadow-md flex items-center justify-between">
+            <div className="flex items-center gap-3">
+              <span className="text-sm font-medium text-gray-700">
+                Sort by:
+              </span>
+              <select
+                value={sortBy}
+                onChange={(e) => setSortBy(e.target.value as SortOption)}
+                className="px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500"
+              >
+                <option value="ranking">🏆 Ranking (Pain + Solution)</option>
+                <option value="score">📊 Total Score</option>
+                <option value="recent">🕒 Most Recent</option>
+                <option value="title">🔤 Title (A-Z)</option>
+              </select>
+            </div>
+            <div className="text-sm text-gray-600">
+              {filteredIdeas.length}{" "}
+              {filteredIdeas.length === 1 ? "idea" : "ideas"} found
+            </div>
+          </div>
         </div>
 
         {/* Ideas Grid */}

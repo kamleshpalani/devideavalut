@@ -48,9 +48,18 @@ export const storageManager = {
 
   calculateIdeaScore: (
     painLevel: number,
+    solutionEffectiveness: number,
     marketPotential: number,
     easeToBuild: number
   ): number => {
-    return painLevel + marketPotential + easeToBuild;
+    return painLevel + solutionEffectiveness + marketPotential + easeToBuild;
+  },
+
+  // Calculate ranking score (pain severity + solution effectiveness)
+  calculateRankingScore: (
+    painLevel: number,
+    solutionEffectiveness: number
+  ): number => {
+    return painLevel * 0.6 + solutionEffectiveness * 0.4;
   },
 };

@@ -1,10 +1,24 @@
-export type Category = "Web" | "Mobile" | "AI" | "SaaS" | "Tool" | "Experiment";
+export type MainCategory = "App Ideas" | "Website Ideas";
+export type AppSubCategory =
+  | "Mobile"
+  | "Desktop"
+  | "Cross-Platform"
+  | "AI/ML App"
+  | "Tool/Utility";
+export type WebsiteSubCategory =
+  | "SaaS"
+  | "Portfolio"
+  | "Blog/Content"
+  | "E-commerce"
+  | "Landing Page"
+  | "Web Tool";
 export type Priority = "Low" | "Medium" | "High";
 export type Status = "New" | "Thinking" | "In Progress" | "Built";
 export type TimeToBuild = "Small" | "Medium" | "Large";
 
 export interface IdeaScore {
-  painLevel: number; // 1-5
+  painLevel: number; // 1-5 (severity of user pain point)
+  solutionEffectiveness: number; // 1-5 (how well it solves the problem)
   marketPotential: number; // 1-5
   easeToBuild: number; // 1-5
 }
@@ -36,7 +50,8 @@ export interface Idea {
   id: string;
   title: string;
   description: string;
-  category: Category;
+  mainCategory: MainCategory;
+  subCategory: AppSubCategory | WebsiteSubCategory;
   priority: Priority;
   status: Status;
   tags: string[];
@@ -49,7 +64,8 @@ export interface Idea {
 }
 
 export interface Filters {
-  category?: Category;
+  mainCategory?: MainCategory;
+  subCategory?: AppSubCategory | WebsiteSubCategory;
   priority?: Priority;
   status?: Status;
   timeToB?: TimeToBuild;

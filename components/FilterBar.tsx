@@ -1,21 +1,14 @@
 "use client";
 
 import React from "react";
-import { Category, Priority, Status, TimeToBuild, Filters } from "@/types";
+import { MainCategory, Priority, Status, TimeToBuild, Filters } from "@/types";
 
 interface FilterBarProps {
   filters: Filters;
   onFilterChange: (filters: Filters) => void;
 }
 
-const categories: Category[] = [
-  "Web",
-  "Mobile",
-  "AI",
-  "SaaS",
-  "Tool",
-  "Experiment",
-];
+const mainCategories: MainCategory[] = ["App Ideas", "Website Ideas"];
 const priorities: Priority[] = ["Low", "Medium", "High"];
 const statuses: Status[] = ["New", "Thinking", "In Progress", "Built"];
 const timeToBuild: TimeToBuild[] = ["Small", "Medium", "Large"];
@@ -35,19 +28,19 @@ export default function FilterBar({ filters, onFilterChange }: FilterBarProps) {
           placeholder="🔍 Search ideas..."
         />
 
-        {/* Category */}
+        {/* Main Category */}
         <select
-          value={filters.category || ""}
+          value={filters.mainCategory || ""}
           onChange={(e) =>
             onFilterChange({
               ...filters,
-              category: (e.target.value as Category) || undefined,
+              mainCategory: (e.target.value as MainCategory) || undefined,
             })
           }
           className="px-4 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500"
         >
           <option value="">All Categories</option>
-          {categories.map((cat) => (
+          {mainCategories.map((cat) => (
             <option key={cat} value={cat}>
               {cat}
             </option>

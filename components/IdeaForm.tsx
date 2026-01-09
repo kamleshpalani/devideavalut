@@ -1,20 +1,36 @@
 "use client";
 
 import React, { useState } from "react";
-import { Idea, Category, Priority, Status, TimeToBuild } from "@/types";
+import {
+  Idea,
+  MainCategory,
+  AppSubCategory,
+  WebsiteSubCategory,
+  Priority,
+  Status,
+  TimeToBuild,
+} from "@/types";
 
 interface IdeaFormProps {
   onSubmit: (idea: Idea) => void;
   onCancel: () => void;
 }
 
-const categories: Category[] = [
-  "Web",
+const mainCategories: MainCategory[] = ["App Ideas", "Website Ideas"];
+const appSubCategories: AppSubCategory[] = [
   "Mobile",
-  "AI",
+  "Desktop",
+  "Cross-Platform",
+  "AI/ML App",
+  "Tool/Utility",
+];
+const websiteSubCategories: WebsiteSubCategory[] = [
   "SaaS",
-  "Tool",
-  "Experiment",
+  "Portfolio",
+  "Blog/Content",
+  "E-commerce",
+  "Landing Page",
+  "Web Tool",
 ];
 const priorities: Priority[] = ["Low", "Medium", "High"];
 const statuses: Status[] = ["New", "Thinking", "In Progress", "Built"];
@@ -23,12 +39,31 @@ const timeToBuild: TimeToBuild[] = ["Small", "Medium", "Large"];
 export default function IdeaForm({ onSubmit, onCancel }: IdeaFormProps) {
   const [title, setTitle] = useState("");
   const [description, setDescription] = useState("");
-  const [category, setCategory] = useState<Category>("Web");
+  const [mainCategory, setMainCategory] = useState<MainCategory>("App Ideas");
+  const [subCategory, setSubCategory] = useState<
+    AppSubCategory | WebsiteSubCategory
+  >("Mobile");
   const [priority, setPriority] = useState<Priority>("Medium");
   const [status, setStatus] = useState<Status>("New");
   const [timeToB, setTimeToB] = useState<TimeToBuild>("Medium");
   const [tagInput, setTagInput] = useState("");
   const [tags, setTags] = useState<string[]>([]);
+
+  const getSubCategories = (): (AppSubCategory | WebsiteSubCategory)[] => {
+    return mainCategory === "App Ideas"
+      ? appSubCategories
+      : websiteSubCategories;
+  };
+
+  const handleMainCategoryChange = (newMainCategory: MainCategory) => {
+    setMainCategory(newMainCategory);
+    // Reset subcategory to first option of new category
+    setSubCategory(
+      newMainCategory === "App Ideas"
+        ? appSubCategories[0]
+        : websiteSubCategories[0]
+    );
+  };
 
   const handleAddTag = () => {
     if (tagInput.trim() && !tags.includes(tagInput.trim())) {
@@ -53,7 +88,8 @@ export default function IdeaForm({ onSubmit, onCancel }: IdeaFormProps) {
       id: Date.now().toString(),
       title: title.trim(),
       description: description.trim(),
-      category,
+      mainCategory,
+      subCategory,
       priority,
       status,
       tags,
@@ -103,18 +139,20 @@ export default function IdeaForm({ onSubmit, onCancel }: IdeaFormProps) {
         />
       </div>
 
-      {/* Category & Priority */}
+      {/* Main Category & Sub Category */}
       <div className="grid grid-cols-2 gap-4 mb-4">
         <div>
           <label className="block text-sm font-medium text-gray-700 mb-2">
-            Category
+            Main Category
           </label>
           <select
-            value={category}
-            onChange={(e) => setCategory(e.target.value as Category)}
+            value={mainCategory}
+            onChange={(e) =>
+              handleMainCategoryChange(e.target.value as MainCategory)
+            }
             className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500"
           >
-            {categories.map((cat) => (
+            {mainCategories.map((cat) => (
               <option key={cat} value={cat}>
                 {cat}
               </option>
@@ -122,6 +160,30 @@ export default function IdeaForm({ onSubmit, onCancel }: IdeaFormProps) {
           </select>
         </div>
 
+        <div>
+          <label className="block text-sm font-medium text-gray-700 mb-2">
+            Sub Category
+          </label>
+          <select
+            value={subCategory}
+            onChange={(e) =>
+              setSubCategory(
+                e.target.value as AppSubCategory | WebsiteSubCategory
+              )
+            }
+            className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500"
+          >
+            {getSubCategories().map((cat) => (
+              <option key={cat} value={cat}>
+                {cat}
+              </option>
+            ))}
+          </select>
+        </div>
+      </div>
+
+      {/* Priority & Status */}
+      <div className="grid grid-cols-2 gap-4 mb-4">
         <div>
           <label className="block text-sm font-medium text-gray-700 mb-2">
             Priority
@@ -138,10 +200,7 @@ export default function IdeaForm({ onSubmit, onCancel }: IdeaFormProps) {
             ))}
           </select>
         </div>
-      </div>
 
-      {/* Status & Time to Build */}
-      <div className="grid grid-cols-2 gap-4 mb-4">
         <div>
           <label className="block text-sm font-medium text-gray-700 mb-2">
             Status
@@ -158,7 +217,10 @@ export default function IdeaForm({ onSubmit, onCancel }: IdeaFormProps) {
             ))}
           </select>
         </div>
+      </div>
 
+      {/* Time to Build */}
+      <div className="mb-4">
         <div>
           <label className="block text-sm font-medium text-gray-700 mb-2">
             Time to Build

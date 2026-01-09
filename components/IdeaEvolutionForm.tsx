@@ -17,7 +17,12 @@ export default function IdeaEvolutionForm({
     idea.evolution || {}
   );
   const [score, setScore] = useState<IdeaScore>(
-    idea.score || { painLevel: 3, marketPotential: 3, easeToBuild: 3 }
+    idea.score || {
+      painLevel: 3,
+      solutionEffectiveness: 3,
+      marketPotential: 3,
+      easeToBuild: 3,
+    }
   );
   const [techStackInput, setTechStackInput] = useState("");
 
@@ -53,7 +58,15 @@ export default function IdeaEvolutionForm({
   };
 
   const totalScore =
-    score.painLevel + score.marketPotential + score.easeToBuild;
+    score.painLevel +
+    score.solutionEffectiveness +
+    score.marketPotential +
+    score.easeToBuild;
+
+  const rankingScore = (
+    score.painLevel * 0.6 +
+    score.solutionEffectiveness * 0.4
+  ).toFixed(1);
 
   return (
     <div className="space-y-4">
@@ -71,12 +84,17 @@ export default function IdeaEvolutionForm({
 
       {/* Decision Helper Score */}
       <div className="bg-gradient-to-r from-blue-50 to-purple-50 p-4 rounded-lg border border-blue-200">
-        <h4 className="font-semibold text-gray-800 mb-3">📊 Decision Helper</h4>
+        <h4 className="font-semibold text-gray-800 mb-3">
+          📊 Decision Helper & Ranking
+        </h4>
 
         <div className="space-y-3">
           <div>
             <label className="block text-sm font-medium text-gray-700 mb-1">
               Pain Level (1-5): {score.painLevel}
+              <span className="text-xs text-gray-500 ml-2">
+                (How severe is the user pain?)
+              </span>
             </label>
             <input
               type="range"
@@ -85,6 +103,28 @@ export default function IdeaEvolutionForm({
               value={score.painLevel}
               onChange={(e) =>
                 setScore({ ...score, painLevel: parseInt(e.target.value) })
+              }
+              className="w-full"
+            />
+          </div>
+
+          <div>
+            <label className="block text-sm font-medium text-gray-700 mb-1">
+              Solution Effectiveness (1-5): {score.solutionEffectiveness}
+              <span className="text-xs text-gray-500 ml-2">
+                (How well does it solve the problem?)
+              </span>
+            </label>
+            <input
+              type="range"
+              min="1"
+              max="5"
+              value={score.solutionEffectiveness}
+              onChange={(e) =>
+                setScore({
+                  ...score,
+                  solutionEffectiveness: parseInt(e.target.value),
+                })
               }
               className="w-full"
             />
@@ -123,13 +163,22 @@ export default function IdeaEvolutionForm({
               }
               className="w-full"
             />
-          </div>
         </div>
 
-        <div className="mt-4 p-3 bg-white rounded-lg border-2 border-blue-400">
-          <p className="text-center text-2xl font-bold text-blue-600">
-            Total Score: {totalScore}/15
-          </p>
+        <div className="mt-4 grid grid-cols-2 gap-3">
+          <div className="p-3 bg-white rounded-lg border-2 border-blue-400">
+            <p className="text-center text-lg font-bold text-blue-600">
+              Total Score: {totalScore}/20
+            </p>
+          </div>
+          <div className="p-3 bg-gradient-to-r from-orange-50 to-red-50 rounded-lg border-2 border-orange-400">
+            <p className="text-center text-lg font-bold text-orange-600">
+              Ranking: {rankingScore}/5.0
+            </p>
+            <p className="text-center text-xs text-gray-600 mt-1">
+              (60% Pain + 40% Solution)
+            </p>
+          </div>
         </div>
       </div>
 

@@ -27,9 +27,19 @@ export default function IdeaCard({ idea, onClick, onDelete }: IdeaCardProps) {
   const score = idea.score
     ? storageManager.calculateIdeaScore(
         idea.score.painLevel,
+        idea.score.solutionEffectiveness,
         idea.score.marketPotential,
         idea.score.easeToBuild
       )
+    : null;
+
+  const rankingScore = idea.score
+    ? storageManager
+        .calculateRankingScore(
+          idea.score.painLevel,
+          idea.score.solutionEffectiveness
+        )
+        .toFixed(1)
     : null;
 
   const handleDelete = (e: React.MouseEvent) => {
@@ -57,8 +67,11 @@ export default function IdeaCard({ idea, onClick, onDelete }: IdeaCardProps) {
       <p className="text-gray-600 mb-4 line-clamp-2">{idea.description}</p>
 
       <div className="flex flex-wrap gap-2 mb-4">
-        <span className="px-3 py-1 bg-blue-100 text-blue-700 rounded-full text-sm">
-          {idea.category}
+        <span className="px-3 py-1 bg-gradient-to-r from-blue-100 to-purple-100 text-blue-700 rounded-full text-sm font-medium">
+          {idea.mainCategory}
+        </span>
+        <span className="px-3 py-1 bg-gray-100 text-gray-700 rounded-full text-sm">
+          {idea.subCategory}
         </span>
         <span
           className={`px-3 py-1 rounded-full text-sm ${
@@ -92,13 +105,20 @@ export default function IdeaCard({ idea, onClick, onDelete }: IdeaCardProps) {
         </div>
       )}
 
-      <div className="flex items-center justify-between text-sm text-gray-500">
+      <div className="flex items-center justify-between text-sm text-gray-500 flex-wrap gap-2">
         <span>{new Date(idea.createdAt).toLocaleDateString()}</span>
-        {score !== null && (
-          <span className="px-3 py-1 bg-purple-100 text-purple-700 rounded-full font-semibold">
-            Score: {score}/15
-          </span>
-        )}
+        <div className="flex gap-2">
+          {rankingScore !== null && (
+            <span className="px-3 py-1 bg-gradient-to-r from-orange-100 to-red-100 text-orange-700 rounded-full font-semibold">
+              Rank: {rankingScore}/5.0
+            </span>
+          )}
+          {score !== null && (
+            <span className="px-3 py-1 bg-purple-100 text-purple-700 rounded-full font-semibold">
+              Score: {score}/20
+            </span>
+          )}
+        </div>
       </div>
 
       {idea.actionPlan?.isActive && (
