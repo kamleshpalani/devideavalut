@@ -5,9 +5,11 @@
 ### 1️⃣ Restructured Category System
 
 **Before:**
+
 - Single category: Web, Mobile, AI, SaaS, Tool, Experiment
 
 **After:**
+
 - **Two Main Categories:**
   - 🚀 **App Ideas** (Mobile, Desktop, Cross-Platform, AI/ML App, Tool/Utility)
   - 🌐 **Website Ideas** (SaaS, Portfolio, Blog/Content, E-commerce, Landing Page, Web Tool)
@@ -17,6 +19,7 @@ This makes it easier to organize and filter your ideas by their fundamental type
 ### 2️⃣ Enhanced Scoring System
 
 **New Scoring Metrics:**
+
 - **Pain Level (1-5)** - How severe is the user's pain point?
 - **Solution Effectiveness (1-5)** - How well does your idea solve the problem? ⭐ NEW
 - **Market Potential (1-5)** - How big is the market opportunity?
@@ -27,11 +30,13 @@ This makes it easier to organize and filter your ideas by their fundamental type
 ### 3️⃣ Smart Ranking System
 
 **New Ranking Algorithm:**
+
 ```
 Ranking Score = (Pain Level × 60%) + (Solution Effectiveness × 40%)
 ```
 
 This helps you prioritize ideas that:
+
 - Address the most painful problems
 - Provide the most effective solutions
 
@@ -40,6 +45,7 @@ This helps you prioritize ideas that:
 ### 4️⃣ Flexible Sorting Options
 
 Sort your ideas by:
+
 - 🏆 **Ranking** (Pain + Solution) - Find the best ideas to build
 - 📊 **Total Score** - Overall potential
 - 🕒 **Most Recent** - Latest updates
@@ -58,18 +64,23 @@ Sort your ideas by:
 ## 🎯 Why These Changes?
 
 ### Problem-Solution Focus
+
 The new system emphasizes **solving real problems effectively**, not just having ideas. This helps you:
+
 - Identify which ideas address the most pressing needs
 - Evaluate how well your solution actually solves the problem
 - Prioritize building ideas that matter
 
 ### Better Organization
+
 - Clear separation between apps and websites
 - More granular subcategories
 - Easier filtering and discovery
 
 ### Data-Driven Decisions
+
 The ranking system mathematically combines:
+
 - **60% Pain Level** - Problems that hurt more are worth solving
 - **40% Solution Effectiveness** - But only if your solution works well
 
@@ -78,24 +89,30 @@ The ranking system mathematically combines:
 ## 📊 How to Use the New System
 
 ### Step 1: Capture Your Idea
+
 - Choose **Main Category** (App or Website)
 - Select appropriate **Sub Category**
 - Fill in title and description
 
 ### Step 2: Evolve & Score
+
 Go to the **Evolution** tab and rate:
+
 1. **Pain Level** - How badly do users need this?
 2. **Solution Effectiveness** - How well will this solve it?
 3. **Market Potential** - Size of opportunity
 4. **Ease to Build** - Implementation difficulty
 
 ### Step 3: Review Rankings
+
 - Check your **Ranking Score** (focus on this!)
 - Compare **Total Scores**
 - Sort by ranking to see best ideas first
 
 ### Step 4: Take Action
+
 Ideas with high ranking scores (4.0+) that also have:
+
 - ✅ Good ease to build (3+)
 - ✅ Solid market potential (3+)
 - ✅ Clear MVP scope
@@ -116,6 +133,7 @@ Your Vercel deployment will automatically update with these new features! 🎉
 ## 💡 Example Scoring
 
 ### High Ranking Idea (4.4/5.0)
+
 - Pain Level: 5/5 (Critical problem)
 - Solution Effectiveness: 4/5 (Very effective solution)
 - Market Potential: 4/5
@@ -123,6 +141,7 @@ Your Vercel deployment will automatically update with these new features! 🎉
 - **Ranking: 4.6/5.0** ← BUILD THIS!
 
 ### Lower Ranking Idea (2.4/5.0)
+
 - Pain Level: 2/5 (Minor inconvenience)
 - Solution Effectiveness: 3/5 (Okay solution)
 - Market Potential: 5/5
@@ -134,6 +153,7 @@ Your Vercel deployment will automatically update with these new features! 🎉
 ## 🎨 UI Highlights
 
 ### Cards Now Show:
+
 ```
 ┌────────────────────────────────────┐
 │ 💡 Your Amazing Idea               │
@@ -143,6 +163,7 @@ Your Vercel deployment will automatically update with these new features! 🎉
 ```
 
 ### Sort Dropdown:
+
 ```
 Sort by: [🏆 Ranking (Pain + Solution)] ▼
          📊 Total Score
